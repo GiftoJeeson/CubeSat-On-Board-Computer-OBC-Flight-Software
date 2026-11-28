@@ -1,0 +1,16 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build and run unit tests
+        run: |
+          gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -Icore core/mode.c tests/test_mode.c -o tests/test_mode
+          ./tests/test_mode
