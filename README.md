@@ -1,5 +1,7 @@
 # CubeSat OBC
 
+![CI](https://github.com/GiftoJeeson/cubesat-obc/actions/workflows/ci.yml/badge.svg)
+
 Firmware and space-environment simulator for a CubeSat on-board computer.
 
-Status: project setup. Work in progress.
+Status: in progress. Mode state machine and unit tests are complete.
