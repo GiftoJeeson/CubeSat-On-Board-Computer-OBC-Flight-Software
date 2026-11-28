@@ -55,8 +55,8 @@ except FileNotFoundError:
     raise SystemExit("Firmware program not found. Compile it first.")
 
 
-def ask_firmware(soc, rate_dps, ms_since_valid):
-    firmware.stdin.write(f"{soc:.3f} {rate_dps:.3f} {ms_since_valid}\n")
+def ask_firmware(soc, rate_dps, ms_since_valid, ms_valid_streak=0):
+    firmware.stdin.write(f"{soc:.3f} {rate_dps:.3f} {ms_since_valid} {ms_valid_streak}\n")
     firmware.stdin.flush()
     return firmware.stdout.readline().strip()
 
@@ -73,6 +73,7 @@ soc = START_SOC
 rate = START_RATE_DPS
 mode = "BOOT"
 ms_since_valid = 0
+valid_streak = 0
 t = 0.0
 while t <= ORBITS * period:
     minute = t / 60.0
@@ -95,12 +96,13 @@ while t <= ORBITS * period:
     dropout = DROPOUT_START_MIN <= minute < DROPOUT_START_MIN + DROPOUT_LENGTH_MIN
     if dropout:
         ms_since_valid = ms_since_valid + int(DT * 1000)
+        valid_streak = 0
     else:
-
         ms_since_valid = 0
+        valid_streak = valid_streak + int(DT * 1000)
 
     # Firmware decides
-    new_mode = ask_firmware(soc, rate, ms_since_valid)
+    new_mode = ask_firmware(soc, rate, ms_since_valid, valid_streak)
     if new_mode != mode:
         changes.append((minute, mode, new_mode, soc, rate))
     mode = new_mode

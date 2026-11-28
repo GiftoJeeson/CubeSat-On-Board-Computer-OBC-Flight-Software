@@ -50,9 +50,9 @@ except FileNotFoundError:
     raise SystemExit("Firmware program not found. Compile it first (see the step instructions).")
 
 
-def ask_firmware(soc, rate_dps, ms_since_valid):
+def ask_firmware(soc, rate_dps, ms_since_valid, ms_valid_streak=0):
     """Send the inputs to the C program and return the mode it answers with."""
-    firmware.stdin.write(f"{soc:.3f} {rate_dps:.3f} {ms_since_valid}\n")
+    firmware.stdin.write(f"{soc:.3f} {rate_dps:.3f} {ms_since_valid} {ms_valid_streak}\n")
     firmware.stdin.flush()
     return firmware.stdout.readline().strip()
 

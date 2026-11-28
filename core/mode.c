@@ -37,7 +37,17 @@ obc_mode_t mode_next(obc_mode_t current, const obc_inputs_t *in)
         }
         return MODE_LOW_POWER;
 
-    case MODE_SAFE:
+        case MODE_SAFE:
+        /* OBC-06 */
+        if (in->ms_valid_streak >= SAFE_RECOVERY_MS) {
+            if (in->rate_dps > DETUMBLE_ENTER_DPS) {
+                return MODE_DETUMBLE;
+            }
+            if (in->soc_percent > SOC_RECOVER_PERCENT) {
+                return MODE_NOMINAL;
+            }
+            return MODE_LOW_POWER;
+        }
         return MODE_SAFE;
 
     default:

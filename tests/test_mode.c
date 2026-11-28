@@ -19,6 +19,14 @@ static obc_inputs_t make_inputs(float soc, float rate, uint32_t ms)
     in.soc_percent = soc;
     in.rate_dps = rate;
     in.ms_since_valid_data = ms;
+    in.ms_valid_streak = 0U;
+    return in;
+}
+
+static obc_inputs_t make_inputs_streak(float soc, float rate, uint32_t streak)
+{
+    obc_inputs_t in = make_inputs(soc, rate, 0U);
+    in.ms_valid_streak = streak;
     return in;
 }
 
@@ -85,6 +93,22 @@ static void test_obc05_detumble_exit(void)
     CHECK(mode_next(MODE_DETUMBLE, &fast) == MODE_DETUMBLE);
 }
 
+/* OBC-06: leaving SAFE after sustained valid data */
+static void test_obc06_safe_recovery(void)
+{
+    obc_inputs_t short_streak = make_inputs_streak(80.0f, 0.0f, 59999U);
+    obc_inputs_t long_streak  = make_inputs_streak(80.0f, 0.0f, 60000U);
+    obc_inputs_t low_battery  = make_inputs_streak(35.0f, 0.0f, 60000U);
+    obc_inputs_t edge_battery = make_inputs_streak(40.0f, 0.0f, 60000U);
+    obc_inputs_t spinning     = make_inputs_streak(80.0f, 3.0f, 60000U);
+
+    CHECK(mode_next(MODE_SAFE, &short_streak) == MODE_SAFE);
+    CHECK(mode_next(MODE_SAFE, &long_streak)  == MODE_NOMINAL);
+    CHECK(mode_next(MODE_SAFE, &low_battery)  == MODE_LOW_POWER);
+    CHECK(mode_next(MODE_SAFE, &edge_battery) == MODE_LOW_POWER);
+    CHECK(mode_next(MODE_SAFE, &spinning)     == MODE_DETUMBLE);
+}
+
 /* Defensive behaviour */
 static void test_safe_and_invalid(void)
 {
@@ -101,6 +125,7 @@ int main(void)
     test_obc03_hysteresis();
     test_obc04_timeout();
     test_obc05_detumble_exit();
+    test_obc06_safe_recovery();
     test_safe_and_invalid();
 
     printf("Tests run: %d, failed: %d\n", tests_run, tests_failed);

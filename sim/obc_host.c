@@ -18,9 +18,11 @@ int main(void)
     obc_mode_t mode = MODE_BOOT;
     obc_inputs_t in;
     unsigned long ms;
+    unsigned long streak;
 
-    while (scanf("%f %f %lu", &in.soc_percent, &in.rate_dps, &ms) == 3) {
+        while (scanf("%f %f %lu %lu", &in.soc_percent, &in.rate_dps, &ms, &streak) == 4) {
         in.ms_since_valid_data = (uint32_t)ms;
+        in.ms_valid_streak = (uint32_t)streak;
         mode = mode_next(mode, &in);
         printf("%s\n", mode_name(mode));
         fflush(stdout);
