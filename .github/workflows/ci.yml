@@ -14,3 +14,5 @@ jobs:
         run: |
           gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -Icore core/mode.c tests/test_mode.c -o tests/test_mode
           ./tests/test_mode
+          gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -Icore core/packet.c tests/test_packet.c -o tests/test_packet
+          ./tests/test_packet
