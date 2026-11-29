@@ -58,7 +58,7 @@ except FileNotFoundError:
 def ask_firmware(soc, rate_dps, ms_since_valid, ms_valid_streak=0):
     firmware.stdin.write(f"{soc:.3f} {rate_dps:.3f} {ms_since_valid} {ms_valid_streak}\n")
     firmware.stdin.flush()
-    return firmware.stdout.readline().strip()
+    return firmware.stdout.readline().split()[0]
 
 
 # ---- Simulation ----

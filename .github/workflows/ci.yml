@@ -16,3 +16,7 @@ jobs:
           ./tests/test_mode
           gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -Icore core/packet.c tests/test_packet.c -o tests/test_packet
           ./tests/test_packet
+      - name: Build firmware wrapper and run link test
+        run: |
+          gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -Icore core/mode.c core/packet.c sim/obc_host.c -o sim/obc_host.exe
+          python3 sim/link_test.py
