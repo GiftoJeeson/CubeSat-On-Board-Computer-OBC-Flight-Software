@@ -4,3 +4,10 @@ __pycache__/
 *.o
 scratch/
 build/
+# STM32CubeIDE build output and local settings
+stm32/**/Debug/
+stm32/**/Release/
+stm32/**/.settings/
+*.elf
+*.map
+*.list

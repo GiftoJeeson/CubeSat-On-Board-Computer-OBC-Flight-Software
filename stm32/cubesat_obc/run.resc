@@ -1,0 +1,6 @@
+Clear
+mach create "obc"
+machine LoadPlatformDescription @platforms/boards/stm32f4_discovery-kit.repl
+showAnalyzer sysbus.usart2
+sysbus LoadELF @C:/dev/renode/stm32-workspace/cubesat_obc/Debug/cubesat_obc.elf
+start
