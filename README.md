@@ -2,13 +2,6 @@
   <img src="docs/banner.jpg" alt="CubeSat OBC Flight Software Banner" width="100%">
 </p>
 
-<p align="center">
-  <img src="https://shields.io" alt="STM32F407">
-  <img src="https://shields.io" alt="FreeRTOS">
-  <img src="https://shields.io" alt="Renode">
-  <img src="https://shields.io" alt="C99">
-</p>
-
 # CubeSat On-Board Computer (OBC) Flight Software
 
 ![CI](https://github.com/GiftoJeeson/cubesat-obc/actions/workflows/ci.yml/badge.svg)
