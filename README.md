@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/banner.jpg" alt="CubeSat OBC Flight Software Banner" width="100%">
+</p>
+
 # CubeSat OBC
 
 ![CI](https://github.com/GiftoJeeson/cubesat-obc/actions/workflows/ci.yml/badge.svg)
