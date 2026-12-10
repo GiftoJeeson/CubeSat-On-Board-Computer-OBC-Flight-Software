@@ -1,13 +1,16 @@
 <p align="center">
-  <img src="docs/banner.jpg" alt="CubeSat OBC Flight Software Banner" width="100%">
+  <img src="docs/banner.png" alt="CubeSat OBC Flight Software Banner" width="100%">
 </p>
 
 <p align="center">
-  <img src="https://shields.io" alt="STM32F407">
-  <img src="https://shields.io" alt="FreeRTOS">
-  <img src="https://shields.io" alt="Renode">
-  <img src="https://shields.io" alt="C99">
+
+![STM32F407](https://shields.io)
+![FreeRTOS](https://shields.io)
+![Renode](https://shields.io)
+![C99](https://shields.io)
+
 </p>
+
 
 # CubeSat On-Board Computer (OBC) Flight Software
 
