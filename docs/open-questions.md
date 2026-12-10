@@ -7,3 +7,4 @@
 5. The simulator step (10 s) is coarser than the 5 s sensor timeout in OBC-04, so the timeout cannot be tested precisely in simulation.
 6. The spin decay in DETUMBLE is a placeholder, not a physical B-dot model.
 7. An intermittent sensor could make the satellite flip between SAFE and NOMINAL. Consider limiting the number of automatic recoveries.
+8. No rule re-enters DETUMBLE from NOMINAL or LOW_POWER if the spin rate rises. Found while testing the STM32 build: key d sets 3.5 deg/s, but the mode stays NOMINAL.
