@@ -1,0 +1,12 @@
+# Renode script: CubeSat OBC firmware on an emulated STM32F4 Discovery
+# Build the Debug configuration in STM32CubeIDE first.
+# Run from the Renode monitor:  include @C:/dev/cubesat-obc/stm32/renode/cubesat_obc.resc
+# To use an ELF from another folder, set $bin before including this script.
+
+$bin?=$ORIGIN/../cubesat_obc/Debug/cubesat_obc.elf
+
+mach create "obc"
+machine LoadPlatformDescription @platforms/boards/stm32f4_discovery-kit.repl
+showAnalyzer sysbus.usart2
+sysbus LoadELF $bin
+start
