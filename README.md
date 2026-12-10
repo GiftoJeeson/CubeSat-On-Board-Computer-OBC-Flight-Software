@@ -9,7 +9,7 @@
   <img src="https://shields.io" alt="C99">
 </p>
 
-# CubeSat OBC
+# CubeSat On-Board Computer (OBC) Flight Software
 
 ![CI](https://github.com/GiftoJeeson/cubesat-obc/actions/workflows/ci.yml/badge.svg)
 
