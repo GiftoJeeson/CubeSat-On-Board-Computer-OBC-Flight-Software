@@ -202,4 +202,8 @@ Regenerating code in the CubeMX configuration (`cubesat_obc.ioc`) needs the STM3
 
 ## Author
 
-Gifto Jeeson, Electrical and Electronics Engineering student, Karunya Institute of Technology and Sciences. [LinkedIn](https://www.linkedin.com/in/giftojeeson/)
+Gifto Jeeson,
+Date: February 2026
+Electrical and Electronics Engineering student
+Karunya Institute of Technology and Sciences. 
+[LinkedIn](https://www.linkedin.com/in/giftojeeson/)
